@@ -1,0 +1,56 @@
+name: build
+
+on:
+  push:
+    branches: [ user-replacements ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # RON.csproj imports ..\AlgernonCommons, so RON and AlgernonCommons are checked out as siblings.
+      - uses: actions/checkout@v4
+        with:
+          path: RON
+
+      - uses: actions/checkout@v4
+        with:
+          repository: algernon-A/AlgernonCommons
+          path: AlgernonCommons
+
+      # Game DLLs (private repo). They must never be committed or uploaded.
+      - uses: actions/checkout@v4
+        with:
+          repository: yumin278/CSBinaries
+          token: ${{ secrets.CSBINARIES_PAT }}
+          path: csbinaries
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: List game DLLs
+        run: ls -la csbinaries/*.dll
+
+      - name: Build
+        env:
+          LOCALAPPDATA: ${{ runner.temp }}/stage
+        run: >
+          dotnet build RON/RON.csproj -c Release
+          -p:SolutionName=RON
+          -p:ManagedDLLPath=${{ github.workspace }}/csbinaries
+          -o ${{ runner.temp }}/out
+
+      - name: Check no game DLL is in the package
+        run: |
+          D="${{ runner.temp }}/stage/Colossal Order/Cities_Skylines/Addons/Mods/RON"
+          ls -R "$D" | head -80
+          if find "$D" -name 'Assembly-CSharp.dll' -o -name 'UnityEngine.dll' -o -name 'ColossalManaged.dll' -o -name 'ICities.dll' | grep -q .; then
+            echo "game DLL found in package"; exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RON
+          path: ${{ runner.temp }}/stage/Colossal Order/Cities_Skylines/Addons/Mods/RON

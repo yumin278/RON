@@ -29,6 +29,7 @@ namespace RON
             "NAR-BP",
             "NExt2",
             "MOM",
+            "User",
         };
 
         /// <summary>
@@ -55,6 +56,11 @@ namespace RON
             /// Metro Overhaul Mod replacement with cylis' collection.
             /// </summary>
             MOM,
+
+            /// <summary>
+            /// User-defined replacements (Replacements/User-replacements.xml).
+            /// </summary>
+            User,
 
             /// <summary>
             /// Number of replacement types.

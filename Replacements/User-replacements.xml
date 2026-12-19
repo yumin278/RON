@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RONAutoReplace xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <autoreplace>
+    <!-- User-defined replacements, checked before the built-in lists.
+         Only 'target' and 'replacement' are used; 'type' and 'filename' are notes.
+         Example:
+         <replace type="RoadAI" target="Old Network Prefab Name" replacement="123456789.New Network_Data" filename="" />
+    -->
+  </autoreplace>
+</RONAutoReplace>

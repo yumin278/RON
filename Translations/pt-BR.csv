@@ -68,6 +68,8 @@
 "RON_OPT_MOM","Substituir automaticamente os trilhos ausentes do Metro Overhaul Mod (MOM) no carregamento com:"
 "RON_OPT_NAR_R2","Ferrovia 2 EUA"
 "RON_OPT_NAR_BP","Vanilla/BloodyPenguin/BadPeanut"
+"RON_OPT_USER","Auto-replace networks on load using the user-defined list"
+"RON_OPT_USER2","(list file: Replacements/User-replacements.xml; takes priority over the other lists)"
 "RON_WAR_DES","Você tem CERTEZA que deseja excluir este segmento de rede?"
 "RON_WAR_DEL","Você tem CERTEZA que deseja excluir todos esses segmentos de rede?"
 "RON_WAR_UND","Essa ação não pode ser desfeita!"

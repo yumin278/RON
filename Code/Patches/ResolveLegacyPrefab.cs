@@ -29,7 +29,7 @@ namespace RON
         public static bool Prefix(ref string __result, string name)
         {
             // Don't do anything without being enabled.
-            if (ModSettings.ReplaceNExt2 | ModSettings.ReplaceNAR)
+            if (ModSettings.ReplaceNExt2 | ModSettings.ReplaceNAR | ModSettings.ReplaceUser)
             {
                 // If we haven't attempted to read the auto replace file already, do so.
                 if (!s_attemptedRead)
@@ -46,8 +46,23 @@ namespace RON
                 if (s_autoReplaceFiles != null)
                 {
                     // Yes - iterate through file list.
-                    for (int i = 0; i < s_autoReplaceFiles.Length; ++i)
+                    // The user-defined list is checked first, so that it takes priority over the built-in replacement lists.
+                    for (int index = 0; index < s_autoReplaceFiles.Length; ++index)
                     {
+                        int i = index == 0 ? (int)AutoReplaceXML.Replacements.User : index - 1;
+
+                        // Skip any list that wasn't loaded (e.g. no user file present).
+                        if (s_autoReplaceFiles[i]?.AutoReplacements == null)
+                        {
+                            continue;
+                        }
+
+                        // Don't use the user-defined list if setting isn't enabled.
+                        if (i == (int)AutoReplaceXML.Replacements.User & !ModSettings.ReplaceUser)
+                        {
+                            continue;
+                        }
+
                         // Don't replace NExt2 roads if setting isn't enabled.
                         if (i == (int)AutoReplaceXML.Replacements.NExt2 & !ModSettings.ReplaceNExt2)
                         {

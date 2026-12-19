@@ -60,6 +60,12 @@ namespace RON
         private static bool s_replaceNAR = true;
 
         /// <summary>
+        /// Gets or sets a value indicating whether the user-defined replacement list should be applied on load (true).
+        /// </summary>
+        [XmlIgnore]
+        private static bool s_replaceUser = true;
+
+        /// <summary>
         /// Gets or sets NAR track replacement mode.
         /// </summary>
         [XmlIgnore]
@@ -127,6 +133,16 @@ namespace RON
         }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the user-defined replacement list should be applied on load (true).
+        /// </summary>
+        [XmlElement("ReplaceUser")]
+        public bool XMLReplaceUser
+        {
+            get => s_replaceUser;
+            set => s_replaceUser = value;
+        }
+
+        /// <summary>
         /// Gets or sets the replacement mode selection for NAR auto-replace.
         /// </summary>
         [XmlElement("ReplaceMode_NAR")]
@@ -165,6 +181,12 @@ namespace RON
         /// </summary>
         [XmlIgnore]
         internal static bool ReplaceNAR { get => s_replaceNAR; set => s_replaceNAR = value; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user-defined replacement list should be applied on load (true).
+        /// </summary>
+        [XmlIgnore]
+        internal static bool ReplaceUser { get => s_replaceUser; set => s_replaceUser = value; }
 
         /// <summary>
         /// Gets or sets the replacement mode selection for NAR auto-replace.

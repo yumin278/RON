@@ -119,6 +119,17 @@ namespace RON
             replaceNARCheckSubLabel.font = subLabelFont;
             currentY += replaceNARCheckSubLabel.height + GroupMargin;
 
+            // Replace using user-defined list on load checkbox.
+            UICheckBox replaceUserCheck = UICheckBoxes.AddPlainCheckBox(this, LeftMargin, currentY, Translations.Translate("RON_OPT_USER"));
+            replaceUserCheck.isChecked = ModSettings.ReplaceUser;
+            replaceUserCheck.eventCheckChanged += (c, isChecked) => ModSettings.ReplaceUser = isChecked;
+            currentY += CheckRowHeight + Margin;
+
+            // Replace using user-defined list on load sub-label.
+            UILabel replaceUserCheckSubLabel = UILabels.AddLabel(this, SubTitleX, currentY, Translations.Translate("RON_OPT_USER2"), textScale: 1.125f);
+            replaceUserCheckSubLabel.font = subLabelFont;
+            currentY += CheckRowHeight + GroupMargin;
+
             UICheckBox loggingCheck = UICheckBoxes.AddPlainCheckBox(this, LeftMargin, currentY, Translations.Translate("DETAIL_LOGGING"));
             loggingCheck.isChecked = Logging.DetailLogging;
             loggingCheck.eventCheckChanged += (c, isChecked) => { Logging.DetailLogging = isChecked; };

@@ -68,6 +68,8 @@
 "RON_OPT_MOM","Fehlende Metro Overhaul Mod (MOM) Schienen automatisch ersetzen mit:"
 "RON_OPT_NAR_R2","Railway 2 USA"
 "RON_OPT_NAR_BP","Vanilla/BloodyPenguin/BadPeanut"
+"RON_OPT_USER","Auto-replace networks on load using the user-defined list"
+"RON_OPT_USER2","(list file: Replacements/User-replacements.xml; takes priority over the other lists)"
 "RON_WAR_DES","Bist du SICHER, dass du dieses Netzwerksegment löschen möchtest?"
 "RON_WAR_DEL","Bist du SICHER, dass du alle diese Netzwerksegmente löschen möchtest?"
 "RON_WAR_UND","Diese Aktion kann NICHT rückgängig gemacht werden!"

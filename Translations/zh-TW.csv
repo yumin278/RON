@@ -68,6 +68,8 @@
 "RON_OPT_MOM","Auto-replace missing Metro Overhaul Mod (MOM) tracks on load"
 "RON_OPT_NAR_R2","Railway 2 USA"
 "RON_OPT_NAR_BP","Vanilla/BloodyPenguin/BadPeanut"
+"RON_OPT_USER","載入時依使用者自訂清單自動替換網路"
+"RON_OPT_USER2","(清單檔：Replacements/User-replacements.xml，優先於其他清單)"
 "RON_WAR_DES","Are you SURE you want to delete this network segment?"
 "RON_WAR_DEL","Are you SURE you want to delete all of these network segments?"
 "RON_WAR_UND","這個動作無法復原！"

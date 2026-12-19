@@ -68,6 +68,8 @@
 "RON_OPT_MOM","ロード時に欠落した、Metro Overhaul Mod (MOM) の軌道を次のタイプへ置換:"
 "RON_OPT_NAR_R2","Railway 2 USA"
 "RON_OPT_NAR_BP","Vanilla/BloodyPenguin/BadPeanut"
+"RON_OPT_USER","Auto-replace networks on load using the user-defined list"
+"RON_OPT_USER2","(list file: Replacements/User-replacements.xml; takes priority over the other lists)"
 "RON_WAR_DES","このネットワークセグメントを削除しますか？"
 "RON_WAR_DEL","これらのネットワークセグメントを全て削除しますか？"
 "RON_WAR_UND","警告: この操作は元に戻せません！！"

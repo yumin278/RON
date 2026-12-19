@@ -68,6 +68,8 @@
 "RON_OPT_MOM","Remplacer automatiquement les pistes manquantes de Metro Overhaul Mod (MOM) à la charge"
 "RON_OPT_NAR_R2","Chemin de fer 2 USA"
 "RON_OPT_NAR_BP","Vanilla/BloodyPenguin/BadPeanut"
+"RON_OPT_USER","Auto-replace networks on load using the user-defined list"
+"RON_OPT_USER2","(list file: Replacements/User-replacements.xml; takes priority over the other lists)"
 "RON_WAR_DES","Êtes-vous sûr de vouloir supprimer ce segment de réseau ?"
 "RON_WAR_DEL","Êtes-vous sûr de vouloir supprimer tous ces segments de réseau ?"
 "RON_WAR_UND","Cette action est irréversible !"

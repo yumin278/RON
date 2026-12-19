@@ -68,6 +68,8 @@
 "RON_OPT_MOM","加载时自动替换缺失的Metro Overhaul Mod (MOM) 轨道："
 "RON_OPT_NAR_R2","美式铁路2"
 "RON_OPT_NAR_BP","Vanilla/BloodyPenguin/BadPeanut"
+"RON_OPT_USER","Auto-replace networks on load using the user-defined list"
+"RON_OPT_USER2","(list file: Replacements/User-replacements.xml; takes priority over the other lists)"
 "RON_WAR_DES","您确定要删除此路径线段吗？"
 "RON_WAR_DEL","您确定要删除此路径的所有线段吗？"
 "RON_WAR_UND","该操作无法撤销！"

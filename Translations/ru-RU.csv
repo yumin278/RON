@@ -68,6 +68,8 @@
 "RON_OPT_MOM","Автозамена отсутствующих путей Metro Overhaul Mod (MOM) на:"
 "RON_OPT_NAR_R2","Railway 2 USA"
 "RON_OPT_NAR_BP","Стандартные/BloodyPenguin/BadPeanut"
+"RON_OPT_USER","Auto-replace networks on load using the user-defined list"
+"RON_OPT_USER2","(list file: Replacements/User-replacements.xml; takes priority over the other lists)"
 "RON_WAR_DES","Вы УВЕРЕНЫ, что хотите удалить этот сегмент?"
 "RON_WAR_DEL","Вы УВЕРЕНЫ, что хотите удалить все эти сегменты?"
 "RON_WAR_UND","Это действие НЕЛЬЗЯ отменить!"

@@ -68,6 +68,8 @@
 "RON_OPT_MOM","Ontbrekende Metro Overhaul Mod (MOM) sporen automatisch vervangen met:"
 "RON_OPT_NAR_R2","Railway 2 USA"
 "RON_OPT_NAR_BP","Vanilla/BloodyPenguin/BadPeanut"
+"RON_OPT_USER","Auto-replace networks on load using the user-defined list"
+"RON_OPT_USER2","(list file: Replacements/User-replacements.xml; takes priority over the other lists)"
 "RON_WAR_DES","Weet je ZEKER dat je dit netwerksegment wilt verwijderen?"
 "RON_WAR_DEL","Weet je ZEKER dat je al deze netwerksegmenten wilt verwijderen?"
 "RON_WAR_UND","Deze actie kan niet ongedaan worden gemaakt!"

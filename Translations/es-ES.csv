@@ -68,6 +68,8 @@
 "RON_OPT_MOM","Reemplazar de forma automática vías férreas de Metro Overhaul Mod (MOM) al cargar con:"
 "RON_OPT_NAR_R2","Railway 2 USA"
 "RON_OPT_NAR_BP","Vanilla/Bloodypin/BadPeanut"
+"RON_OPT_USER","Auto-replace networks on load using the user-defined list"
+"RON_OPT_USER2","(list file: Replacements/User-replacements.xml; takes priority over the other lists)"
 "RON_WAR_DES","¿Estás seguro de que quieres eliminar este segmento de red?"
 "RON_WAR_DEL","¿Estás seguro de que quieres eliminar todos estos segmentos de red?"
 "RON_WAR_UND","¡Está acción NO puede revertirse!"
