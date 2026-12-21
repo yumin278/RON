@@ -13,15 +13,15 @@
          Entries only take effect while ETST is NOT loaded (the table is only consulted for
          prefab names that are missing).
 
-         Elevated (clones of vanilla Train Station Track Elevated):
-         <replace type="TrainTrackAI" target="Station Track Eleva" replacement="" filename="" />
-         <replace type="TrainTrackAI" target="Station Track Elevated (C)" replacement="" filename="" />
-         <replace type="TrainTrackAI" target="Station Track Elevated (NP)" replacement="" filename="" />
-         <replace type="TrainTrackAI" target="Station Track Elevated (CNP)" replacement="" filename="" />
-         <replace type="TrainTrackAI" target="Station Track Elevated Narrow" replacement="" filename="" />
-         <replace type="TrainTrackAI" target="Station Track Elevated Narrow (C)" replacement="" filename="" />
-         <replace type="TrainTrackAI" target="Station Track Elevated Narrow (NP)" replacement="" filename="" />
-         <replace type="TrainTrackAI" target="Station Track Elevated Narrow (CNP)" replacement="" filename="" />
+         Elevated (clones of vanilla Train Station Track Elevated, which keeps its own AI and pillar references; type is TrainTrackBridgeAI by inference, not read from the prefab):
+         <replace type="TrainTrackBridgeAI" target="Station Track Eleva" replacement="" filename="" />
+         <replace type="TrainTrackBridgeAI" target="Station Track Elevated (C)" replacement="" filename="" />
+         <replace type="TrainTrackBridgeAI" target="Station Track Elevated (NP)" replacement="" filename="" />
+         <replace type="TrainTrackBridgeAI" target="Station Track Elevated (CNP)" replacement="" filename="" />
+         <replace type="TrainTrackBridgeAI" target="Station Track Elevated Narrow" replacement="" filename="" />
+         <replace type="TrainTrackBridgeAI" target="Station Track Elevated Narrow (C)" replacement="" filename="" />
+         <replace type="TrainTrackBridgeAI" target="Station Track Elevated Narrow (NP)" replacement="" filename="" />
+         <replace type="TrainTrackBridgeAI" target="Station Track Elevated Narrow (CNP)" replacement="" filename="" />
 
          Sunken (clones of vanilla Train Station Track, height -3 to -1):
          <replace type="TrainTrackAI" target="Station Track Sunken" replacement="" filename="" />
