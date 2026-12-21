@@ -576,6 +576,9 @@ namespace RON
                 aiType = typeof(TrainTrackBridgeAI);
             }
 
+            // Race/event roads derive from the standard road AIs, but need to be matched to their base road categories.
+            aiType = MapRaceRoadAI(aiType);
+
             // Try to match ai types.
             for (int i = 0; i < NumTypes; ++i)
             {
@@ -1216,6 +1219,31 @@ namespace RON
         }
 
         /// <summary>
+        /// Maps race/event road AI types to the standard road AI types used for category matching.
+        /// </summary>
+        /// <param name="aiType">Network AI type.</param>
+        /// <returns>The corresponding base road AI type for race road AIs, or the original type otherwise.</returns>
+        private static Type MapRaceRoadAI(Type aiType)
+        {
+            if (aiType == typeof(RaceRoadAI))
+            {
+                return typeof(RoadAI);
+            }
+
+            if (aiType == typeof(RaceRoadBridgeAI))
+            {
+                return typeof(RoadBridgeAI);
+            }
+
+            if (aiType == typeof(RaceRoadTunnelAI))
+            {
+                return typeof(RoadTunnelAI);
+            }
+
+            return aiType;
+        }
+
+        /// <summary>
         /// Determines if the given net prefab matches the current net type filter.
         /// </summary>
         /// <param name="network">Net prefab to test.</param>
@@ -1233,6 +1261,9 @@ namespace RON
                 {
                     aiType = typeof(TrainTrackBridgeAI);
                 }
+
+                // Race/event roads derive from the standard road AIs, but need to be matched to their base road categories.
+                aiType = MapRaceRoadAI(aiType);
 
                 // Check for match.
                 if (aiType.IsAssignableFrom(netTypes[_typeDropDown.selectedIndex]) || aiType.IsAssignableFrom(secondaryNetTypes[_typeDropDown.selectedIndex]))
