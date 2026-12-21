@@ -5,6 +5,32 @@
          Only 'target' and 'replacement' are used; 'type' and 'filename' are notes.
          Example:
          <replace type="RoadAI" target="Old Network Prefab Name" replacement="123456789.New Network_Data" filename="" />
-    -->
+
+         Targets below are all prefab names created by Extra Train Station Tracks (ETST),
+         taken from its Initializer.cs. Fill in 'replacement' for each entry.
+         These entries only take effect while ETST is NOT loaded (the table is only
+         consulted for prefab names that are missing). -->
+
+    <!-- ETST elevated station track (clones of vanilla "Train Station Track Elevated") -->
+    <replace type="" target="Station Track Eleva" replacement="" filename="" />
+    <replace type="" target="Station Track Elevated (C)" replacement="" filename="" />
+    <replace type="" target="Station Track Elevated (NP)" replacement="" filename="" />
+    <replace type="" target="Station Track Elevated (CNP)" replacement="" filename="" />
+    <replace type="" target="Station Track Elevated Narrow" replacement="" filename="" />
+    <replace type="" target="Station Track Elevated Narrow (C)" replacement="" filename="" />
+    <replace type="" target="Station Track Elevated Narrow (NP)" replacement="" filename="" />
+    <replace type="" target="Station Track Elevated Narrow (CNP)" replacement="" filename="" />
+
+    <!-- ETST sunken station track (clones of vanilla "Train Station Track", height -3 to -1) -->
+    <replace type="" target="Station Track Sunken" replacement="" filename="" />
+    <replace type="" target="Station Track Sunken (NP)" replacement="" filename="" />
+
+    <!-- ETST ground station track variants (clones of vanilla "Train Station Track") -->
+    <replace type="" target="Train Station Track (C)" replacement="" filename="" />
+    <replace type="" target="Train Station Track (NP)" replacement="" filename="" />
+    <replace type="" target="Train Station Track (CNP)" replacement="" filename="" />
+
+    <!-- ETST tunnel station track (clone of "Metro Station Track" with custom AI) -->
+    <replace type="" target="Station Track Tunnel" replacement="" filename="" />
   </autoreplace>
 </RONAutoReplace>
