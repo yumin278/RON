@@ -1,39 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RONAutoReplace xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <autoreplace>
-    <!-- User-defined replacements, checked before the built-in lists.
-         Only 'target' and 'replacement' are used; 'type' and 'filename' are notes.
-         Example:
-         <replace type="RoadAI" target="Old Network Prefab Name" replacement="123456789.New Network_Data" filename="" />
+    <!-- User-defined replacements, checked before the built-in lists. Only 'target' and 'replacement' are used; 'type' and 'filename' are notes. -->
+    <!-- Example: <replace type="RoadAI" target="Old Network Prefab Name" replacement="123456789.New Network_Data" filename="" /> -->
+    <!-- Targets below are all prefab names created by Extra Train Station Tracks (ETST), from its Initializer.cs. -->
+    <!-- To use one, remove its comment markers and fill in 'replacement'. A blank 'replacement' must stay commented: an active blank entry still matches first and shadows the other lists. -->
+    <!-- Entries only take effect while ETST is NOT loaded (the table is only consulted for prefab names that are missing). -->
 
-         The block below lists all prefab names created by Extra Train Station Tracks (ETST),
-         taken from its Initializer.cs. They are commented out on purpose: an active entry with
-         an empty replacement still matches first and shadows the other lists.
-         To use one, move it out of this comment and fill in 'replacement'.
-         Entries only take effect while ETST is NOT loaded (the table is only consulted for
-         prefab names that are missing).
+    <!-- Elevated: clones of vanilla Train Station Track Elevated (type TrainTrackBridgeAI is inferred, not read from the prefab) -->
+    <!-- <replace type="TrainTrackBridgeAI" target="Station Track Eleva" replacement="" filename="" /> -->
+    <!-- <replace type="TrainTrackBridgeAI" target="Station Track Elevated (C)" replacement="" filename="" /> -->
+    <!-- <replace type="TrainTrackBridgeAI" target="Station Track Elevated (NP)" replacement="" filename="" /> -->
+    <!-- <replace type="TrainTrackBridgeAI" target="Station Track Elevated (CNP)" replacement="" filename="" /> -->
+    <!-- <replace type="TrainTrackBridgeAI" target="Station Track Elevated Narrow" replacement="" filename="" /> -->
+    <!-- <replace type="TrainTrackBridgeAI" target="Station Track Elevated Narrow (C)" replacement="" filename="" /> -->
+    <!-- <replace type="TrainTrackBridgeAI" target="Station Track Elevated Narrow (NP)" replacement="" filename="" /> -->
+    <!-- <replace type="TrainTrackBridgeAI" target="Station Track Elevated Narrow (CNP)" replacement="" filename="" /> -->
 
-         Elevated (clones of vanilla Train Station Track Elevated, which keeps its own AI and pillar references; type is TrainTrackBridgeAI by inference, not read from the prefab):
-         <replace type="TrainTrackBridgeAI" target="Station Track Eleva" replacement="" filename="" />
-         <replace type="TrainTrackBridgeAI" target="Station Track Elevated (C)" replacement="" filename="" />
-         <replace type="TrainTrackBridgeAI" target="Station Track Elevated (NP)" replacement="" filename="" />
-         <replace type="TrainTrackBridgeAI" target="Station Track Elevated (CNP)" replacement="" filename="" />
-         <replace type="TrainTrackBridgeAI" target="Station Track Elevated Narrow" replacement="" filename="" />
-         <replace type="TrainTrackBridgeAI" target="Station Track Elevated Narrow (C)" replacement="" filename="" />
-         <replace type="TrainTrackBridgeAI" target="Station Track Elevated Narrow (NP)" replacement="" filename="" />
-         <replace type="TrainTrackBridgeAI" target="Station Track Elevated Narrow (CNP)" replacement="" filename="" />
+    <!-- Sunken: clones of vanilla Train Station Track, height -3 to -1 -->
+    <!-- <replace type="TrainTrackAI" target="Station Track Sunken" replacement="" filename="" /> -->
+    <!-- <replace type="TrainTrackAI" target="Station Track Sunken (NP)" replacement="" filename="" /> -->
 
-         Sunken (clones of vanilla Train Station Track, height -3 to -1):
-         <replace type="TrainTrackAI" target="Station Track Sunken" replacement="" filename="" />
-         <replace type="TrainTrackAI" target="Station Track Sunken (NP)" replacement="" filename="" />
+    <!-- Ground variants: clones of vanilla Train Station Track -->
+    <!-- <replace type="TrainTrackAI" target="Train Station Track (C)" replacement="" filename="" /> -->
+    <!-- <replace type="TrainTrackAI" target="Train Station Track (NP)" replacement="" filename="" /> -->
+    <!-- <replace type="TrainTrackAI" target="Train Station Track (CNP)" replacement="" filename="" /> -->
 
-         Ground variants (clones of vanilla Train Station Track):
-         <replace type="TrainTrackAI" target="Train Station Track (C)" replacement="" filename="" />
-         <replace type="TrainTrackAI" target="Train Station Track (NP)" replacement="" filename="" />
-         <replace type="TrainTrackAI" target="Train Station Track (CNP)" replacement="" filename="" />
-
-         Tunnel (clone of Metro Station Track with custom AI):
-         <replace type="ElevatedTrainStationTrack.Initializer+UndergroundTrainStationTrackAI" target="Station Track Tunnel" replacement="" filename="" />
-    -->
+    <!-- Tunnel: clone of Metro Station Track with custom AI -->
+    <!-- <replace type="ElevatedTrainStationTrack.Initializer+UndergroundTrainStationTrackAI" target="Station Track Tunnel" replacement="" filename="" /> -->
   </autoreplace>
 </RONAutoReplace>
