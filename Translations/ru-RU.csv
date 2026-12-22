@@ -70,6 +70,8 @@
 "RON_OPT_NAR_BP","Стандартные/BloodyPenguin/BadPeanut"
 "RON_OPT_USER","Auto-replace networks on load using the user-defined list"
 "RON_OPT_USER2","(list file: Replacements/User-replacements.xml; takes priority over the other lists)"
+"RON_OPT_UNL","Only affect networks within unlocked areas"
+"RON_OPT_UNL2","(applies to replacing and deleting from the replacer panel; both ends of a segment must be in unlocked areas)"
 "RON_WAR_DES","Вы УВЕРЕНЫ, что хотите удалить этот сегмент?"
 "RON_WAR_DEL","Вы УВЕРЕНЫ, что хотите удалить все эти сегменты?"
 "RON_WAR_UND","Это действие НЕЛЬЗЯ отменить!"

@@ -23,7 +23,7 @@ namespace RON
         private const float LeftMargin = 24f;
         private const float SubTitleX = 49f;
         private const float CheckRowHeight = 22f;
-        private const float GroupMargin = 40f;
+        private const float GroupMargin = 28f;
 
         // Panel components.
         private UIDropDown _narModeDropDown;
@@ -71,6 +71,23 @@ namespace RON
             // Advanced mode sub-label.
             UILabel advancedCheckSubLabel = UILabels.AddLabel(this, SubTitleX, currentY, Translations.Translate("RON_OPT_ADV2"), textScale: 1.125f);
             advancedCheckSubLabel.font = Resources.FindObjectsOfTypeAll<UIFont>().FirstOrDefault((UIFont f) => f.name == "OpenSans-Regular");
+            currentY += CheckRowHeight + GroupMargin;
+
+            // Unlocked areas only checkbox.
+            UICheckBox unlockedOnlyCheck = UICheckBoxes.AddPlainCheckBox(this, LeftMargin, currentY, Translations.Translate("RON_OPT_UNL"));
+            unlockedOnlyCheck.isChecked = ModSettings.UnlockedOnly;
+            unlockedOnlyCheck.eventCheckChanged += (c, isChecked) =>
+            {
+                ModSettings.UnlockedOnly = isChecked;
+
+                // Refresh the replacer panel, if it's open.
+                StandalonePanelManager<ReplacerPanel>.Panel?.RefreshTargets();
+            };
+            currentY += CheckRowHeight + Margin;
+
+            // Unlocked areas only sub-label.
+            UILabel unlockedOnlyCheckSubLabel = UILabels.AddLabel(this, SubTitleX, currentY, Translations.Translate("RON_OPT_UNL2"), textScale: 1.125f);
+            unlockedOnlyCheckSubLabel.font = subLabelFont;
             currentY += CheckRowHeight + GroupMargin;
 
             // Replace NExt2 roads on load checkbox.

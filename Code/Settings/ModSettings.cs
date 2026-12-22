@@ -66,6 +66,12 @@ namespace RON
         private static bool s_replaceUser = true;
 
         /// <summary>
+        /// Gets or sets a value indicating whether the network replacer should only affect segments within unlocked areas (true).
+        /// </summary>
+        [XmlIgnore]
+        private static bool s_unlockedOnly = false;
+
+        /// <summary>
         /// Gets or sets NAR track replacement mode.
         /// </summary>
         [XmlIgnore]
@@ -143,6 +149,16 @@ namespace RON
         }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the network replacer should only affect segments within unlocked areas (true).
+        /// </summary>
+        [XmlElement("UnlockedOnly")]
+        public bool XMLUnlockedOnly
+        {
+            get => s_unlockedOnly;
+            set => s_unlockedOnly = value;
+        }
+
+        /// <summary>
         /// Gets or sets the replacement mode selection for NAR auto-replace.
         /// </summary>
         [XmlElement("ReplaceMode_NAR")]
@@ -187,6 +203,12 @@ namespace RON
         /// </summary>
         [XmlIgnore]
         internal static bool ReplaceUser { get => s_replaceUser; set => s_replaceUser = value; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the network replacer should only affect segments within unlocked areas (true).
+        /// </summary>
+        [XmlIgnore]
+        internal static bool UnlockedOnly { get => s_unlockedOnly; set => s_unlockedOnly = value; }
 
         /// <summary>
         /// Gets or sets the replacement mode selection for NAR auto-replace.

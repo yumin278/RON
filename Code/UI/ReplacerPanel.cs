@@ -560,6 +560,12 @@ namespace RON
         /// <param name="segmentID">Target segment ID.</param>
         internal void SetTarget(ushort segmentID)
         {
+            // Ignore segments excluded by the unlocked areas setting.
+            if (!IsSegmentAllowed(segmentID))
+            {
+                return;
+            }
+
             // Get selected network info and AI.
             NetInfo selectedNet = Singleton<NetManager>.instance.m_segments.m_buffer[segmentID].Info;
             Type aiType = selectedNet?.GetAI()?.GetType();
@@ -599,6 +605,18 @@ namespace RON
                     // All done here.
                     return;
                 }
+            }
+        }
+
+        /// <summary>
+        /// Rebuilds the target list, e.g. after a relevant settings change.
+        /// </summary>
+        internal void RefreshTargets()
+        {
+            // If a replacement is underway, the list will be rebuilt automatically when it finishes.
+            if (!_replacing)
+            {
+                TargetList();
             }
         }
 
@@ -748,8 +766,9 @@ namespace RON
                 SetReplacing();
 
                 // Add ReplaceNets method to simulation manager action (don't want to muck around with simulation stuff from the main thread....)
-                bool isGlobal = _globalCheck.isChecked;
-                Singleton<SimulationManager>.instance.AddAction(() => { Replacer.ReplaceNets(SelectedPrefab, _selectedReplacement, _selectedSegments, isGlobal); });
+                // Don't force node updates when restricted to unlocked areas, as that would also change nodes of segments that weren't replaced.
+                bool forceAll = _globalCheck.isChecked && !ModSettings.UnlockedOnly;
+                Singleton<SimulationManager>.instance.AddAction(() => { Replacer.ReplaceNets(SelectedPrefab, _selectedReplacement, _selectedSegments, forceAll); });
             }
         }
 
@@ -807,7 +826,7 @@ namespace RON
             for (ushort segmentID = 0; segmentID < segments.Length; ++segmentID)
             {
                 // Check for match with selected target.
-                if (segments[segmentID].Info == SelectedPrefab)
+                if (segments[segmentID].Info == SelectedPrefab && IsSegmentAllowed(segmentID))
                 {
                     // Got a match - set target if it isn't already set (first instance found).
                     if (targetSegment == 0)
@@ -847,7 +866,7 @@ namespace RON
             for (ushort segmentID = (ushort)(segments.Length - 1); segmentID > 0; --segmentID)
             {
                 // Check for match with selected target.
-                if (segments[segmentID].Info == SelectedPrefab)
+                if (segments[segmentID].Info == SelectedPrefab && IsSegmentAllowed(segmentID))
                 {
                     // Got a match - set target if it isn't already set (first instance found).
                     if (targetSegment == 0)
@@ -1057,6 +1076,12 @@ namespace RON
                     continue;
                 }
 
+                // Skip segments excluded by the unlocked areas setting.
+                if (!IsSegmentAllowed(i))
+                {
+                    continue;
+                }
+
                 // Local references.
                 NetInfo segmentInfo = segments[i].Info;
 
@@ -1216,6 +1241,27 @@ namespace RON
 
             // Clear selected replacement.
             SelectedReplacement = null;
+        }
+
+        /// <summary>
+        /// Checks whether the given segment may be affected under the current unlocked areas setting.
+        /// </summary>
+        /// <param name="segmentID">Segment ID to check.</param>
+        /// <returns>True if the setting is off or both ends of the segment are within unlocked areas, false otherwise.</returns>
+        private static bool IsSegmentAllowed(ushort segmentID)
+        {
+            if (!ModSettings.UnlockedOnly)
+            {
+                return true;
+            }
+
+            NetManager netManager = Singleton<NetManager>.instance;
+            NetSegment[] segments = netManager.m_segments.m_buffer;
+            NetNode[] nodes = netManager.m_nodes.m_buffer;
+            GameAreaManager areaManager = Singleton<GameAreaManager>.instance;
+
+            return !areaManager.PointOutOfArea(nodes[segments[segmentID].m_startNode].m_position)
+                && !areaManager.PointOutOfArea(nodes[segments[segmentID].m_endNode].m_position);
         }
 
         /// <summary>

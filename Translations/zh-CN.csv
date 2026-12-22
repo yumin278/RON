@@ -70,6 +70,8 @@
 "RON_OPT_NAR_BP","Vanilla/BloodyPenguin/BadPeanut"
 "RON_OPT_USER","Auto-replace networks on load using the user-defined list"
 "RON_OPT_USER2","(list file: Replacements/User-replacements.xml; takes priority over the other lists)"
+"RON_OPT_UNL","只处理已解锁地块内的网络"
+"RON_OPT_UNL2","(适用于替换面板的替换与删除；两端都在已解锁地块内的路段才会处理)"
 "RON_WAR_DES","您确定要删除此路径线段吗？"
 "RON_WAR_DEL","您确定要删除此路径的所有线段吗？"
 "RON_WAR_UND","该操作无法撤销！"
